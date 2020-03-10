@@ -123,7 +123,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Filesystem
 PRODUCT_PACKAGES += \
-    fs_config_files
+    e2fsck_ramdisk \
+    fs_config_files \
+    resize2fs_ramdisk \
+    tune2fs_ramdisk
 
 # Gatekeeper
 PRODUCT_PACKAGES += \
