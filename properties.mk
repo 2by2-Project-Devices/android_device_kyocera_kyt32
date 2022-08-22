@@ -45,6 +45,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     bluetooth.hfp.client=1 \
     vendor.bluetooth.soc=smd
 
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.device.class_of_device=90,1,16
+
 # Bluetooth profiles
 PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.profile.asha.central.enabled?=true \
