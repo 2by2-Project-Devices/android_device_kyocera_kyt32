@@ -286,6 +286,11 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal@1.0-impl \
     android.hardware.thermal@1.0-service
 
+# TimeKeep
+PRODUCT_PACKAGES += \
+    TimeKeep \
+    timekeep
+
 # Trust HAL
 PRODUCT_PACKAGES += \
     vendor.lineage.trust@1.0-service

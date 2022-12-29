@@ -62,7 +62,6 @@ vendor/bin/sensors_fwup
 vendor/bin/slim_daemon
 vendor/bin/tftp_server
 vendor/bin/thermal-engine
-vendor/bin/time_daemon
 vendor/bin/vbatt_pa_init
 vendor/bin/wcnss_filter
 vendor/bin/xtra-daemon

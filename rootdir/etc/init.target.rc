@@ -50,7 +50,6 @@ on fs
     mkdir /mnt/vendor/persist/data 0700 system system
     mkdir /mnt/vendor/persist/drm 0700 system system
     mkdir /mnt/vendor/persist/display 0770 system graphics
-    mkdir /mnt/vendor/persist/time 0770 system system
 
 on late-fs
     # Start services for bootanim
