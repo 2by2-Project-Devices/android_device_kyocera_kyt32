@@ -291,7 +291,7 @@ PRODUCT_PACKAGES += \
 
 # Treble
 PRODUCT_PACKAGES += \
-    libstdc++.vendor
+    libstdc++_vendor
 
 # Trust HAL
 PRODUCT_PACKAGES += \
