@@ -291,8 +291,7 @@ PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic
 
 # Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-service.msm8937
+$(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.mk)
 
 # VINTF
 PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
