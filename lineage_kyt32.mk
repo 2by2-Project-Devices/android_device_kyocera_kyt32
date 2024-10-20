@@ -25,10 +25,9 @@ PRODUCT_MODEL := KYT32
 PRODUCT_MANUFACTURER := KYOCERA
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="KYT32_jp_kdi-user 8.1.0 3.031SI.66.a 3.031SI.66.a release-keys" \
-    PRODUCT_NAME="KYT32_jp_kdi" \
-    TARGET_DEVICE="KYT32"
-
-BUILD_FINGERPRINT := KYOCERA/KYT32_jp_kdi/KYT32:8.1.0/3.031SI.66.a/3.031SI.66.a:user/release-keys
+    BuildDesc="KYT32_jp_kdi-user 8.1.0 3.031SI.66.a 3.031SI.66.a release-keys" \
+    BuildFingerprint=KYOCERA/KYT32_jp_kdi/KYT32:8.1.0/3.031SI.66.a/3.031SI.66.a:user/release-keys \
+    DeviceName=KYT32 \
+    DeviceProduct=KYT32_jp_kdi
 
 PRODUCT_GMS_CLIENTID_BASE := android-kyocera
