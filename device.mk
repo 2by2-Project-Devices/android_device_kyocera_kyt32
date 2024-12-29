@@ -228,7 +228,7 @@ PRODUCT_PACKAGES += \
 # Ramdisk
 PRODUCT_PACKAGES += \
     fstab.qcom \
-    fstab_ramdisk.qcom \
+    fstab.qcom.ramdisk \
     init.kyt32.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
@@ -240,7 +240,8 @@ PRODUCT_PACKAGES += \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
     init.qcom.sh \
-    init.qti.dcvs.sh
+    init.qti.dcvs.sh \
+    init.recovery.prune_input.sh.recovery
 
 # Recovery
 TARGET_RECOVERY_DENSITY := xhdpi
