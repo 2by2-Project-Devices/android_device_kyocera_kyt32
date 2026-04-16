@@ -1,0 +1,1 @@
+require board=KYT32|kyt32|MSM8937
