@@ -245,6 +245,7 @@ $(call soong_config_set,rfs,mpss_firmware_symlink_target,firmware)
 
 # RIL
 PRODUCT_PACKAGES += \
+    android.hardware.radio@1.4-service.legacy \
     librmnetctl \
     libxml2
 
