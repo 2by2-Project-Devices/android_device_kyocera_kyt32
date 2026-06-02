@@ -140,6 +140,8 @@ $(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
 $(foreach p, $(call to-upper, $(TREBLE_PARTITIONS)), \
     $(eval BOARD_$(p)IMAGE_PARTITION_RESERVED_SIZE := 41943040)) # 40 MB
 
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 838860800
+
 # Power
 TARGET_TAP_TO_WAKE_NODE := "/sys/bus/i2c/devices/3-0024/easy_wakeup_gesture"
 TARGET_USES_INTERACTION_BOOST := true
