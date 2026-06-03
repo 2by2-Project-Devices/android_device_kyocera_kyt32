@@ -45,6 +45,10 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     bluetooth.hfp.client=1 \
     vendor.bluetooth.soc=smd
 
+# BPF
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.bpf.kver_override=5.10.239
+
 # Camera
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1 \
