@@ -157,6 +157,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.cryptfshw@1.0-service-qti.qsee
 
+# ION
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # IDC
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/idc/cyttsp5_mt.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/cyttsp5_mt.idc
