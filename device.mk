@@ -104,6 +104,8 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0-service \
     vendor.display.config@1.3
 
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl:64 \
