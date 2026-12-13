@@ -29,6 +29,8 @@
 #include <fstream>
 
 
+extern bool gAmplitudeSupported;
+
 namespace android {
 namespace hardware {
 namespace vibrator {
@@ -64,12 +66,15 @@ Return<Status> Vibrator::off()  {
 }
 
 Return<bool> Vibrator::supportsAmplitudeControl()  {
-    return true;
+    return gAmplitudeSupported;
 }
 
 Return<Status> Vibrator::setAmplitude(uint8_t amplitude) {
     if (amplitude == 0) {
         return Status::BAD_VALUE;
+    }
+    if (!gAmplitudeSupported) {
+        return Status::UNSUPPORTED_OPERATION;
     }
     // Scale the voltage such that an amplitude of 1 is MIN_VOLTAGE, an amplitude of 255 is
     // MAX_VOLTAGE, and there are equal steps for every value in between.

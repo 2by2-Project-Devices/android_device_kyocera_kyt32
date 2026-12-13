@@ -13,22 +13,21 @@
 # limitations under the License.
 
 import common
-import re
 
-def AddBasebandAssertion(info):
-  android_info = info.input_zip.read("OTA/android-info.txt")
-  m = re.search(r'require\s+version-baseband\s*=\s*(\S+)', android_info)
-  if m:
-    versions = m.group(1).split('|')
-    if len(versions) and '*' not in versions:
-      cmd = 'assert(motorola.verify_baseband(' + ','.join(['"%s"' % baseband for baseband in versions]) + ') == "1" || abort("ERROR: This package requires firmware from an Android 8.1 based stock ROM build. Please upgrade firmware and retry!"););'
-      info.script.AppendExtra(cmd)
-  return
+# KYT32 has no fastboot mode and the bootloader power-on write-protects the
+# boot/recovery partitions on a normal boot, so the recovery partition can
+# only be updated from within recovery. Ship recovery.img in the OTA package
+# and flash it during install.
 
-def FullOTA_Assertions(info):
-  AddBasebandAssertion(info)
-  return
+RECOVERY_PARTITION = "/dev/block/bootdevice/by-name/recovery"
 
-def IncrementalOTA_Assertions(info):
-  AddBasebandAssertion(info)
-  return
+def FullOTA_InstallEnd(info):
+  try:
+    data = info.input_zip.read("IMAGES/recovery.img")
+  except KeyError:
+    print("WARNING: IMAGES/recovery.img not found; not flashing recovery")
+    return
+  common.ZipWriteStr(info.output_zip, "recovery.img", data)
+  info.script.Print("Flashing recovery...")
+  info.script.AppendExtra('package_extract_file("recovery.img", "%s");' %
+                          RECOVERY_PARTITION)

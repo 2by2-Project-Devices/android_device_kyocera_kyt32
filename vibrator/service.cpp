@@ -29,6 +29,8 @@ using android::hardware::vibrator::V1_0::IVibrator;
 using android::hardware::vibrator::V1_0::implementation::Vibrator;
 using namespace android;
 
+bool gAmplitudeSupported = true;
+
 static const char *ENABLE_PATH = "/sys/class/timed_output/vibrator/enable";
 static const char *AMPLITUDE_PATH = "/sys/class/timed_output/vibrator/voltage_level";
 
@@ -42,9 +44,10 @@ status_t registerVibratorService() {
 
     std::ofstream amplitude{AMPLITUDE_PATH};
     if (!amplitude) {
-        int error = errno;
-        ALOGE("Failed to open %s (%d): %s", AMPLITUDE_PATH, error, strerror(error));
-        return -error;
+        ALOGI("No amplitude control at %s", AMPLITUDE_PATH);
+        gAmplitudeSupported = false;
+        amplitude.clear();
+        amplitude.open("/dev/null");
     }
 
     sp<IVibrator> vibrator = new Vibrator(std::move(enable), std::move(amplitude));

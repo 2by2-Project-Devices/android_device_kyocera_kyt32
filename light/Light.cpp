@@ -6,7 +6,10 @@
 
 #define LOG_TAG "android.hardware.light@2.0-service.msm8937"
 
+#include <fcntl.h>
 #include <log/log.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
 #include <fstream>
 #include "Light.h"
 
@@ -17,9 +20,18 @@ namespace V2_0 {
 namespace implementation {
 
 #define LEDS                       "/sys/class/leds/"
-#define LCD_LED                    LEDS "lcd-backlight/"
+#define LCD_LED                    LEDS "backlightinfo/"
 #define BRIGHTNESS                 "brightness"
-#define WHITE                      LEDS "white/"
+#define MAX_BRIGHTNESS             "max_brightness"
+#define TRICOLOR                   LEDS "ledinfo/"
+#define LEDLIGHT                   "/dev/leds-ledlight"
+
+#define LEDLIGHT_BLINK_NUM         4
+#define LEDLIGHT_SET_BLINK         _IOW('L', 0, struct ledlight_ioctl)
+
+struct ledlight_ioctl {
+    uint32_t data[LEDLIGHT_BLINK_NUM];
+};
 
 /*
  * Write value to path and close file.
@@ -40,6 +52,13 @@ static void set(std::string path, int value) {
     set(path, std::to_string(value));
 }
 
+static uint32_t get(std::string path, uint32_t def) {
+    std::ifstream file(path);
+    uint32_t value;
+    if (file.is_open() && (file >> value)) return value;
+    return def;
+}
+
 static inline bool isLit(const LightState& state) {
     return state.color & 0x00ffffff;
 }
@@ -47,28 +66,73 @@ static inline bool isLit(const LightState& state) {
 /*
  * Device specific methods
  */
+static uint32_t rgbToBrightness(const LightState& state) {
+    uint32_t color = state.color & 0x00ffffff;
+    return ((77 * ((color >> 16) & 0xff)) + (150 * ((color >> 8) & 0xff)) +
+            (29 * (color & 0xff))) >> 8;
+}
+
 static void Backlight(const LightState& state) {
-    uint32_t brightness = state.color & 0xFF;
+    uint32_t brightness = rgbToBrightness(state);
+    uint32_t max = get(LCD_LED MAX_BRIGHTNESS, 255);
+    if (max != 255 && max > 0) {
+        brightness = (brightness * max + 127) / 255;
+    }
     set(LCD_LED BRIGHTNESS, brightness);
 }
 
-static inline void Led(const LightState& state, uint32_t pattern) {
-    isLit(state) ? set(WHITE BRIGHTNESS, pattern) : set(WHITE BRIGHTNESS, 0);
+static void setTricolor(const LightState& state) {
+    uint32_t color = state.color & 0x00ffffff;
+    struct ledlight_ioctl req = {};
+
+    if (isLit(state) && state.flashMode == Flash::TIMED &&
+            state.flashOnMs > 0 && state.flashOffMs > 0) {
+        req.data[0] = 1; /* blink request */
+        req.data[1] = state.flashOnMs;
+        req.data[2] = state.flashOffMs;
+        req.data[3] = 0; /* off color */
+    }
+
+    int fd = open(LEDLIGHT, O_RDWR | O_CLOEXEC);
+    if (fd >= 0) {
+        if (ioctl(fd, LEDLIGHT_SET_BLINK, &req) < 0) {
+            ALOGE("LEDLIGHT_SET_BLINK failed");
+        }
+        close(fd);
+    }
+
+    set(TRICOLOR BRIGHTNESS, color);
+}
+
+static std::map<Type, LightState> notifStates;
+
+static void updateNotificationLed() {
+    /* Priority: attention > notifications > battery */
+    static const Type order[] = {Type::ATTENTION, Type::NOTIFICATIONS, Type::BATTERY};
+    for (Type t : order) {
+        auto it = notifStates.find(t);
+        if (it != notifStates.end() && isLit(it->second)) {
+            setTricolor(it->second);
+            return;
+        }
+    }
+    LightState off = {};
+    setTricolor(off);
 }
 
 static void Notification(const LightState& state) {
-    /* Fast blink */
-    Led(state, 1);
+    notifStates[Type::NOTIFICATIONS] = state;
+    updateNotificationLed();
 }
 
 static void Attention(const LightState& state) {
-    /* Slow blink */
-    Led(state, 2);
+    notifStates[Type::ATTENTION] = state;
+    updateNotificationLed();
 }
 
 static void ChargingNotification(const LightState& state) {
-    /* Steady Led */
-    Led(state, 3);
+    notifStates[Type::BATTERY] = state;
+    updateNotificationLed();
 }
 
 static std::map<Type, std::function<void(const LightState&)>> lights = {

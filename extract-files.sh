@@ -8,6 +8,9 @@
 
 set -e
 
+DEVICE=kyt32
+VENDOR=kyocera
+
 # Load extract_utils and do some sanity checks
 MY_DIR="${BASH_SOURCE%/*}"
 if [[ ! -d "${MY_DIR}" ]]; then MY_DIR="${PWD}"; fi
@@ -23,23 +26,8 @@ source "${HELPER}"
 
 function blob_fixup() {
     case "${1}" in
-        system_ext/etc/permissions/qcrilhook.xml)
-            sed -i "s|/product/framework/|/system_ext/framework/|g" "${2}"
-            ;;
-
-        system_ext/etc/permissions/telephonyservice.xml)
-            sed -i "s|/system/product/framework/|/system_ext/framework/|g" "${2}"
-            ;;
-
-        # memset shim
-        vendor/bin/charge_only_mode)
-            for LIBMEMSET_SHIM in $(grep -L "libmemset_shim.so" "${2}"); do
-                "${PATCHELF}" --add-needed "libmemset_shim.so" "${LIBMEMSET_SHIM}"
-            done
-            ;;
-
-        vendor/lib/hw/activity_recognition.msm8937.so | vendor/lib64/hw/activity_recognition.msm8937.so)
-            "${PATCHELF}" --set-soname activity_recognition.msm8937.so "${2}"
+        vendor/bin/hw/android.hardware.drm@1.0-service.widevine | vendor/bin/slim_daemon | vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so | vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so | vendor/lib/hw/android.hardware.sensors@1.0-impl.so | vendor/lib64/hw/android.hardware.sensors@1.0-impl.so | vendor/lib/vendor.qti.gnss@1.0_vendor.so | vendor/lib64/vendor.qti.gnss@1.0_vendor.so)
+            "${PATCHELF}" --add-needed "libkyt32_compat.so" "${2}"
             ;;
 
         vendor/lib64/hw/gatekeeper.msm8937.so)
@@ -50,12 +38,24 @@ function blob_fixup() {
             "${PATCHELF}" --set-soname keystore.msm8937.so "${2}"
             ;;
 
-        vendor/lib/libmot_gpu_mapper.so | vendor/lib/libmmcamera_vstab_module.so)
-            sed -i "s/libgui/libwui/" "${2}"
+        vendor/lib/libfastcvopt.so)
+            "${PATCHELF}" --add-needed "libexidx_shim.so" "${2}"
             ;;
 
-        vendor/lib64/libmdmcutback.so)
-            sed -i "s|libqsap_sdk.so|libqsapshim.so|g" "${2}"
+        vendor/lib/libprotobuf-cpp-full-oreo.so | vendor/lib64/libprotobuf-cpp-full-oreo.so)
+            "${PATCHELF}" --set-soname libprotobuf-cpp-full-oreo.so "${2}"
+            ;;
+
+        vendor/lib/libprotobuf-cpp-lite-oreo.so | vendor/lib64/libprotobuf-cpp-lite-oreo.so)
+            "${PATCHELF}" --set-soname libprotobuf-cpp-lite-oreo.so "${2}"
+            ;;
+
+        vendor/lib/libsettings.so | vendor/lib64/libsettings.so)
+            "${PATCHELF}" --replace-needed libprotobuf-cpp-full.so libprotobuf-cpp-full-oreo.so "${2}"
+            ;;
+
+        vendor/lib/libwvhidl.so | vendor/lib/mediadrm/libwvdrmengine.so | vendor/lib64/mediadrm/libwvdrmengine.so)
+            "${PATCHELF}" --replace-needed libprotobuf-cpp-lite.so libprotobuf-cpp-lite-oreo.so "${2}"
             ;;
 
         vendor/lib64/libril-qc-qmi-1.so)
@@ -64,28 +64,21 @@ function blob_fixup() {
             done
             ;;
     esac
+
+    # Android 11 folded android.hidl.base@1.0 into libhidlbase
+    if "${PATCHELF}" --print-needed "${2}" 2>/dev/null | grep -qx "android.hidl.base@1.0.so"; then
+        "${PATCHELF}" --replace-needed "android.hidl.base@1.0.so" "libhidlbase.so" "${2}"
+    fi
 }
 
 # Default to sanitizing the vendor folder before extraction
 CLEAN_VENDOR=true
 
-ONLY_BOARD_COMMON=
-ONLY_DEVICE_COMMON=
-ONLY_TARGET=
 KANG=
 SECTION=
 
 while [ "${#}" -gt 0 ]; do
     case "${1}" in
-        --only-board-common )
-                ONLY_BOARD_COMMON=true
-                ;;
-        --only-device-common )
-                ONLY_DEVICE_COMMON=true
-                ;;
-        --only-target )
-                ONLY_TARGET=true
-                ;;
         -n | --no-cleanup )
                 CLEAN_VENDOR=false
                 ;;
@@ -107,27 +100,9 @@ if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
 
-if [ -z "${ONLY_TARGET}" ] && [ -z "${ONLY_DEVICE_COMMON}" ]; then
-    # Initialize the helper
-    setup_vendor "${BOARD_COMMON}" "${VENDOR}" "${ANDROID_ROOT}" true "${CLEAN_VENDOR}"
+# Initialize the helper
+setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
 
-    extract "${MY_DIR}/proprietary-files.txt" "${SRC}" ${KANG} --section "${SECTION}"
-fi
-
-if [ -z "${ONLY_BOARD_COMMON}" ] && [ -z "${ONLY_TARGET}" ] && [ -s "${MY_DIR}/../${DEVICE_COMMON}/proprietary-files.txt" ];then
-    # Reinitialize the helper for device common
-    source "${MY_DIR}/../${DEVICE_COMMON}/extract-files.sh"
-    setup_vendor "${DEVICE_COMMON}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
-
-    extract "${MY_DIR}/../${DEVICE_COMMON}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTION}"
-fi
-
-if [ -z "${ONLY_BOARD_COMMON}" ] && [ -z "${ONLY_DEVICE_COMMON}" ] && [ -s "${MY_DIR}/../${DEVICE}/proprietary-files.txt" ]; then
-    # Reinitialize the helper for device
-    source "${MY_DIR}/../${DEVICE}/extract-files.sh"
-    setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
-
-    extract "${MY_DIR}/../${DEVICE}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTION}"
-fi
+extract "${MY_DIR}/proprietary-files.txt" "${SRC}" ${KANG} --section "${SECTION}"
 
 "${MY_DIR}/setup-makefiles.sh"

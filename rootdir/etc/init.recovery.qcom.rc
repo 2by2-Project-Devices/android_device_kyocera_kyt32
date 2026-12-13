@@ -1,3 +1,17 @@
+on init
+    export MKE2FS_CONFIG /system/etc/mke2fs.stock.conf
+    exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/init.recovery.prune_input.sh
+
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+on property:sys.usb.config=fastboot && property:sys.usb.configfs=0
+    umount /dev/usb-ffs/adb
+    mount functionfs fastboot /dev/usb-ffs/fastboot rmode=0770,fmode=0660,uid=1000,gid=1000
+    restart fastbootd
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=0
+    umount /dev/usb-ffs/fastboot
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
+    restart adbd

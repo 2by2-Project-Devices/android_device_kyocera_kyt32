@@ -25,16 +25,8 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
-# Firmware directory Path
-# Below macro will be read by uevent and path will
-# be added to search path for firmware loading
-firmware_directories /vendor/firmware_mnt/image/
-
 # the DIAG device node is not world writable/readable.
 /dev/diag                 0660   system     oem_2901
-/dev/ttydiag0             0660   system     oem_2901
-/dev/ttydiag1             0660   system     oem_2901
-/dev/ttydiag2             0660   system     oem_2901
 
 /dev/genlock              0666   system     system
 /dev/wlan                 0660   wifi       wifi
@@ -123,12 +115,10 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/at_usb0              0640   radio      radio
 /dev/at_mdm0              0640   radio      radio
 /dev/video*               0660   system     camera
-/dev/v4l2-hal-ctrl        0660   system     camera
 /dev/media*               0660   system     camera
 /dev/v4l-subdev*          0660   system     camera
 /dev/qseecom              0660   system     drmrpc
 /dev/smcinvoke            0660   system     system
-/dev/qce                  0660   system     drmrpc
 /dev/qsee_ipc_irq_spss    0660   system     drmrpc
 /dev/seemplog             0660   system     system
 /dev/pft                  0660   system     drmrpc
@@ -159,6 +149,7 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/msm_vidc_dec_sec     0660   system     audio
 /dev/msm_vidc_enc         0660   system     audio
 /dev/msm_rotator          0660   system     system
+/dev/hw_random            0600   root       root
 /dev/sdsprpc-smd          0660   system     system
 
 #permissions for audio
@@ -201,10 +192,47 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/ttyGS0               0660   system     system
 /dev/i2c-5                0660   media       media
 /dev/avtimer              0660   system     audio
+/dev/kaudio               0660   system     audio				# AUD_14_0415
+
+# DVB devices
+/dev/dvb/adapter0/demux*  0440   media       media
+/dev/dvb/adapter0/dvr*    0660   media       media
+/dev/dvb/adapter0/video*  0660   media       media
+
+# Broadcast devices
+/dev/tsc_mux0             0660   media       media
+/dev/tsc_ci0              0660   media       media
 
 # sensors
+/sys/devices/i2c-12/12-*  pollrate_ms 0664 system system
+/sys/devices/f9925000.i2c/i2c-0/0-*                 enable         0660    input    system
+/sys/devices/f9925000.i2c/i2c-0/0-*                 poll_delay     0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            enable         0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            poll_delay     0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            enable_wakeup  0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            max_latency    0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            flush          0660    input    system
+/sys/devices/soc.0/78b6000.i2c/i2c-0/0-*            calibrate      0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            enable         0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            poll_delay     0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            enable_wakeup  0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            max_latency    0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            flush          0660    input    system
+/sys/devices/soc.0/78b5000.i2c/i2c-1/1-*            calibrate      0660    input    system
+/sys/devices/virtual/optical_sensors/proximity      ps_adc         0660    input    system
+/sys/devices/virtual/optical_sensors/proximity      ps_poll_delay  0660    input    system
+/sys/devices/virtual/optical_sensors/lightsensor    ls_auto        0660    input    system
+/sys/devices/virtual/optical_sensors/lightsensor    ls_poll_delay  0660    input    system
 /sys/devices/virtual/input/input*                   poll           0660    input    system
 /sys/devices/virtual/input/input*                   pollrate_ms    0660    input    system
+/sys/devices/soc/78b7000.i2c/i2c-3/3-0020/input/input*    secure_touch         0440   system  drmrpc
+/sys/devices/soc/78b7000.i2c/i2c-3/3-0020/input/input*    secure_touch_enable  0660   system  drmrpc
+/sys/devices/soc/78b7000.i2c/i2c-3/3-0038/input/input*    secure_touch         0440   system  drmrpc
+/sys/devices/soc/78b7000.i2c/i2c-3/3-0038/input/input*    secure_touch_enable  0660   system  drmrpc
+/sys/devices/soc/78b7000.i2c/i2c-3/3-004b/input/input*    secure_touch         0440   system  drmrpc
+/sys/devices/soc/78b7000.i2c/i2c-3/3-004b/input/input*    secure_touch_enable  0660   system  drmrpc
+/sys/devices/soc/c179000.i2c/i2c-5/5-0020/input/input*    secure_touch         0440   system  drmrpc
+/sys/devices/soc/c179000.i2c/i2c-5/5-0020/input/input*    secure_touch_enable  0660   system  drmrpc
 
 # laser sensor access
 /sys/devices/virtual/input/input*                   enable_ps_sensor 0660  system   input
@@ -212,6 +240,7 @@ firmware_directories /vendor/firmware_mnt/image/
 /sys/devices/virtual/input/input*                   do_flush         0660  system   input
 
 # vm_bms
+/dev/vm_bms               0660   system     system
 /dev/battery_data         0660   system     system
 
 # wlan
@@ -223,18 +252,23 @@ firmware_directories /vendor/firmware_mnt/image/
 # wigig
 /sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/fst_link_loss 0660 wifi wifi
 /sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/thermal_throttling 0660 system system
+/sys/bus/pci/drivers/wil6210* 0000:01:00.0/wil6210/snr_thresh 0660 wifi wifi
 /sys/bus/pci/drivers/wil6210* 0000:01:00.0/net/wigig0/queues/rx-0/rps_cpus 0660 system system
 /sys/bus/pci/drivers/wil6210* 0000:01:00.0/net/wigig0/gro_flush_timeout 0660 system system
 /sys/devices/virtual/net/bond0 queues/rx-0/rps_cpus 0660 system system
 
 #nfc permissions
-/dev/pn544                0660    nfc         nfc
+/dev/nfc-nci              0660    nfc         nfc
+/dev/nq-nci               0660    nfc         nfc
+/dev/assd                 0660    nfc         nfc
+
+# UIO devices
+/dev/uio0                 0660   system     system
+/dev/uio1                 0660   system     system
+/dev/uio2                 0660   system     system
 
 # SSR devices
 /dev/subsys_*         0640   system     system
-
-# Add device block for FRP
-/dev/block/platform/soc/7824900.sdhci/by-name/frp       0600   system     system
 
 # Ultrasound device
 /dev/usf1                 0660   system     system
@@ -242,67 +276,26 @@ firmware_directories /vendor/firmware_mnt/image/
 # Ramdump devices
 /dev/ramdump*             0640   system     system
 
+# Fingerprint device
+/dev/qbt1000              0660   system     system
+
 #ImproveTouch device
 /dev/hbtp_input           0660   system     system
 /dev/hbtp_vm              0660   system     system
 
+# Add device block for FRP
+/dev/block/platform/soc/7824900.sdhci/by-name/config    0600   system     system
+/dev/block/platform/soc/7464900.sdhci/by-name/frp       0600   system     system
+/dev/block/platform/soc/624000.ufshc/by-name/frp        0600   system     system
+/dev/block/platform/soc/1da4000.ufshc/by-name/frp       0600   system     system
+/dev/block/platform/soc/c0c4000.sdhci/by-name/frp       0600   system     system
+/dev/block/platform/soc/1d84000.ufshc/by-name/frp       0600   system     system
+
 # Kmsg device
 /dev/kmsg                                               0620   root       system
 
-# I2C
-/dev/i2c-*                0660   system     system
+# Resetlog
+/dev/block/bootdevice/by-name/log       0660    system    system
 
-#JOT fixture devices for AMPS factory testing
-/dev/hidraw0              0660   root       oem_5004
-/dev/hidraw1              0660   root       oem_5004
-
-# IIO (dynamic sensors)
-/sys/devices/iio_sysfs_trigger	add_trigger          0220    system      system
-/sys/devices/iio_sysfs_trigger	remove_trigger       0220    system      system
-
-# Laser device
-/dev/laser                0660   system     camera
-
-# haptic
-/dev/drv2605              0660   system     system
-
-#Egistec fingerprint
-/dev/esfp0		  0660   system     system
-
-# Trustonic TEE device
-/dev/mobicore             0600   system     system
-/dev/mobicore-user        0666   system     system
-
-# /dev/sensors only supports an ioctl to get the current SLPI timestamp
-# allow the sensors daemon to perform this as non-root
-/dev/sensors              0660   root       system
-
-# sys-fs display
-/sys/class/graphics/fb*     hpd                      0664    system  graphics
-/sys/class/graphics/fb*     res_info                 0664    system  graphics
-/sys/class/graphics/fb*     vendor_name              0664    system  graphics
-/sys/class/graphics/fb*     product_description      0664    system  graphics
-/sys/class/graphics/fb*     video_mode               0664    system  graphics
-/sys/class/graphics/fb*     format_3d                0664    system  graphics
-/sys/class/graphics/fb*     s3d_mode                 0664    system  graphics
-/sys/class/graphics/fb*     dynamic_fps              0664    system  graphics
-/sys/class/graphics/fb*     msm_fb_dfps_mode         0664    system  graphics
-/sys/class/graphics/fb*     hdr_stream               0664    system  graphics
-/sys/class/graphics/fb*     cec/enable               0664    system  graphics
-/sys/class/graphics/fb*     cec/logical_addr         0664    system  graphics
-/sys/class/graphics/fb*     cec/rd_msg               0664    system  graphics
-/sys/class/graphics/fb*     pa                       0664    system  graphics
-/sys/class/graphics/fb*     cec/wr_msg               0600    system  graphics
-/sys/class/graphics/fb*     hdcp/tp                  0664    system  graphics
-/sys/class/graphics/fb*     hdcp2p2/min_level_change 0660    system  graphics
-/sys/class/graphics/fb*     hdmi_audio_cb            0600    audioserver audio
-
-/sys/class/graphics/fb*     lineptr_value            0664    system  graphics
-/sys/class/graphics/fb*     msm_fb_persist_mode      0664    system  graphics
-
-/sys/class/graphics/fb0     idle_time                0664    system  graphics
-/sys/class/graphics/fb0     dynamic_fps              0664    system  graphics
-/sys/class/graphics/fb0     dyn_pu                   0664    system  graphics
-/sys/class/graphics/fb0     modes                    0664    system  graphics
-/sys/class/graphics/fb0     mode                     0664    system  graphics
-/sys/class/graphics/fb0     msm_cmd_autorefresh_en   0664    system  graphics
+# logwork
+/dev/block/bootdevice/by-name/logwork   0660    system  system

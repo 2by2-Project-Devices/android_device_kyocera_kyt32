@@ -27,7 +27,11 @@
 #
 #
 
-import /vendor/etc/init/hw/init.mmi.rc
+import /vendor/etc/init/hw/init.kyt32.rc
+
+on early-init
+    mkdir /firmware 0771 system system
+    mkdir /dsp 0771 media media
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
@@ -35,7 +39,7 @@ on fs
 
     mount_all /vendor/etc/fstab.qcom --early
 
-    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/swappiness 100
 
     # Set permissions for persist partition
     chown root system /mnt/vendor/persist
@@ -91,9 +95,6 @@ on init
     write /dev/cpuctl/bg_non_interactive/cpu.shares 52
     write /dev/cpuctl/bg_non_interactive/cpu.rt_runtime_us 700000
     write /dev/cpuctl/bg_non_interactive/cpu.rt_period_us 1000000
-
-    # Drop write bit from cpu_min_freq so that libqti-perfd can't set it
-    chmod 0444 /sys/module/msm_performance/parameters/cpu_min_freq
   
 service vendor.qseecomd /vendor/bin/qseecomd
     class core
@@ -119,12 +120,6 @@ on boot
     chown cameraserver cameraserver /dev/cpuset/camera-daemon
     chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
     chmod 0660 /dev/cpuset/camera-daemon/tasks
-
-service vendor.ppd /vendor/bin/mm-pp-dpps
-    class hal
-    user system
-    group system graphics
-    socket pps stream 0660 system system
 
 on property:init.svc.surfaceflinger=restarting
     restart vendor.hwcomposer-2-1
@@ -163,8 +158,8 @@ on property:init.svc.vendor.per_mgr=running
 on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
-on property:persist.enable.usb.charging=1
-    write /sys/class/power_supply/battery/battery_charging_enabled 1
+on property:persist.usb.chgdisabled=1
+    write /sys/class/power_supply/battery/charging_enabled 0
 
-on property:persist.enable.usb.charging=0
-    write /sys/class/power_supply/battery/battery_charging_enabled 0
+on property:persist.usb.chgdisabled=0
+    write /sys/class/power_supply/battery/charging_enabled 1

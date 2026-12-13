@@ -1,0 +1,129 @@
+# KYOCERA KYT32 device specific init
+
+on boot
+    # Display
+    chown system system /sys/class/graphics/fb0/sre_mode
+    chown system system /sys/class/graphics/fb0/dynamic_fps
+    chown system system /sys/class/graphics/fb0/kc_dsi_freq_mode
+    chown system graphics /sys/class/graphics/fb0/idle_time
+    chmod 0664 /sys/class/graphics/fb0/idle_time
+
+    # Keys
+    chown system system /sys/module/oem_gpio_keys/parameters/oem_flip_enable
+
+    # LEDs
+    chown system system /sys/class/leds/mobilelightinfo/brightness
+    chown system system /sys/class/leds/ledinfo/brightness
+    chown system system /sys/class/leds/backlightinfo/brightness
+    chown system system /sys/class/leds/red/control_ex
+    chown system system /sys/class/leds/green/control_ex
+    chown system system /sys/class/leds/amber/control_ex
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/lcd-backlight/max_brightness
+    chown system system /dev/leds-ledlight
+    chmod 0660 /dev/leds-ledlight
+
+    # Touchscreen
+    chown system system /sys/devices/soc/78b7000.i2c/i2c-3/3-0024/touch_mode
+    chown system system /sys/devices/soc/78b7000.i2c/i2c-3/3-0024/easy_wakeup_gesture
+
+    # Vibrator
+    chown system system /sys/class/timed_output/vibrator/enable
+
+    # VM
+    write /proc/sys/vm/dirty_background_ratio 1
+
+    # Battery
+    chown system system /sys/class/power_supply/battery/battery_care_mode
+
+# Charger
+on property:ro.boot.mode=kccharger
+    setprop sys.usb.config mtp
+    trigger charger
+
+on property:sys.eco.cpu.mode=eco
+    write /sys/devices/system/cpu/cpu0/core_ctl/max_cpus 2
+
+on property:sys.eco.cpu.mode=normal
+    write /sys/devices/system/cpu/cpu0/core_ctl/max_cpus 4
+
+service vendor.disp_ctrl /vendor/bin/disp_ctrl
+    class core
+    oneshot
+
+service vendor.vbatt_pa_init /vendor/bin/vbatt_pa_init
+    class late_start
+    user root
+    group system
+    oneshot
+
+on post-fs-data
+    mkdir /data/vendor/sensors 0770 system system
+    mkdir /data/connectivity 0771 system system
+    mkdir /data/dpm 0771 system system
+    mkdir /data/dpm/nsrm 0771 system system
+    mkdir /data/misc/camera 0770 camera camera
+    mkdir /data/misc/qsee 0770 system system
+    mkdir /data/shared 0755
+    mkdir /data/time 0700 system system
+    mkdir /data/vendor/misc 01771 system system
+    mkdir /data/vendor/misc/audio 0770 audio audio
+    mkdir /data/vendor/misc/audio/acdbdata 0770 media audio
+    mkdir /data/vendor/misc/audio/acdbdata/delta 0770 media audio
+    mkdir /data/vendor/netmgr 0770 radio radio
+    mkdir /data/vendor/port_bridge 0770 radio radio
+
+on boot
+    chown system system /dev/dailys_io_pedom
+    chmod 0660 /dev/dailys_io_pedom
+    chown system system /dev/dailys_io_vehicle
+    chmod 0660 /dev/dailys_io_vehicle
+    chown system system /dev/dailys_io_iwifi
+    chmod 0660 /dev/dailys_io_iwifi
+    chown system system /dev/tapdetect
+    chmod 0660 /dev/tapdetect
+    chown system system /dev/vhdetect_io
+    chmod 0660 /dev/vhdetect_io
+    chown system system /dev/kc_motion_sensor_io
+    chmod 0660 /dev/kc_motion_sensor_io
+    chown system system /dev/als_sensor
+    chmod 0660 /dev/als_sensor
+    chown system system /dev/ps_sensor
+    chmod 0660 /dev/ps_sensor
+    chown system system /dev/gs_sensor
+    chmod 0660 /dev/gs_sensor
+    chown system system /dev/underwater_detect
+    chmod 0660 /dev/underwater_detect
+    chown system system /dev/touch_submergence
+    chmod 0660 /dev/touch_submergence
+
+# Data services
+service vendor.netmgrd /vendor/bin/netmgrd
+    class main
+    user root
+    group root wakelock radio inet
+
+service vendor.port-bridge /vendor/bin/port-bridge
+    class main
+    user radio
+    group radio system inet
+    oneshot
+
+service vendor.qti /vendor/bin/qti
+    class main
+    user radio
+    group radio net_raw diag usb net_admin
+
+on property:ro.use_data_netmgrd=false
+    stop vendor.netmgrd
+
+# kcpdsm
+on property:init.svc_debug_pid.lkspad=*
+    write /sys/kernel/kcpdsm/lkspad ${init.svc_debug_pid.lkspad}
+
+on property:init.svc_debug_pid.vendor.disp_ctrl=*
+    write /sys/kernel/kcpdsm/disp_ctrl ${init.svc_debug_pid.vendor.disp_ctrl}
+
+# Perf
+on property:vendor.post_boot.parsed=1
+    setprop sys.post_boot.parsed 1
