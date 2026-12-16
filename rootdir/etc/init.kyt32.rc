@@ -66,7 +66,6 @@ on post-fs-data
     mkdir /data/misc/qsee 0770 system system
     mkdir /data/shared 0755
     mkdir /data/time 0700 system system
-    mkdir /data/vendor/misc 01771 system system
     mkdir /data/vendor/misc/audio 0770 audio audio
     mkdir /data/vendor/misc/audio/acdbdata 0770 media audio
     mkdir /data/vendor/misc/audio/acdbdata/delta 0770 media audio
