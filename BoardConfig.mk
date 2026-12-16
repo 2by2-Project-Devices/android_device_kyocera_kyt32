@@ -5,6 +5,7 @@
 #
 
 DEVICE_PATH := device/kyocera/kyt32
+USES_DEVICE_KYOCERA_KYT32 := true
 
 # Assert
 TARGET_OTA_ASSERT_DEVICE := KYT32,kyt32

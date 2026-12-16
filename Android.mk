@@ -15,7 +15,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),kyt32)
+ifeq ($(USES_DEVICE_KYOCERA_KYT32),true)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
