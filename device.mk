@@ -85,8 +85,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     gralloc.msm8937 \
     hwcomposer.msm8937 \
-    libdisplayconfig \
-    libqdMetaData.system \
     libtinyxml \
     libvulkan \
     memtrack.msm8937
@@ -135,7 +133,6 @@ PRODUCT_PACKAGES += \
 
 # HIDL
 PRODUCT_PACKAGES += \
-    android.hidl.base@1.0 \
     libhidltransport \
     libhwbinder
 
@@ -220,23 +217,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.power-service-qti
 
-# Protobuf
-PRODUCT_PACKAGES += \
-    libprotobuf-cpp-full-vendorcompat \
-    libprotobuf-cpp-lite-vendorcompat
-
 # Public Libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
-# QMI
-PRODUCT_PACKAGES += \
-    libjson
-
 # RIL
 PRODUCT_PACKAGES += \
     librmnetctl \
-    libsensorndkbridge \
     libxml2
 
 # Ramdisk
@@ -269,7 +256,6 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libcutils_shim \
-    libmemset_shim \
     libexidx_shim \
     libkyt32_compat
 
