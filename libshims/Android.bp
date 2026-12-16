@@ -1,4 +1,11 @@
 cc_library_shared {
+    name: "libcutils_shim",
+    vendor: true,
+    srcs: ["strdup16to8.cpp"],
+    shared_libs: ["libcutils"],
+}
+
+cc_library_shared {
     name: "libexidx_shim",
     vendor: true,
     compile_multilib: "32",
