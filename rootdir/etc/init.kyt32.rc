@@ -37,13 +37,6 @@ service vendor.vbatt_pa_init /vendor/bin/vbatt_pa_init
 
 on post-fs-data
     mkdir /data/vendor/sensors 0770 system system
-    mkdir /data/connectivity 0771 system system
-    mkdir /data/dpm 0771 system system
-    mkdir /data/dpm/nsrm 0771 system system
-    mkdir /data/misc/camera 0770 camera camera
-    mkdir /data/misc/qsee 0770 system system
-    mkdir /data/shared 0755
-    mkdir /data/time 0700 system system
     mkdir /data/vendor/misc/audio 0770 audio audio
     mkdir /data/vendor/misc/audio/acdbdata 0770 media audio
     mkdir /data/vendor/misc/audio/acdbdata/delta 0770 media audio

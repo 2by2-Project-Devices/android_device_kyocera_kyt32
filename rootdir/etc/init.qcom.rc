@@ -217,9 +217,6 @@ on post-fs-data
     mkdir /dev/vendor/location/mq 0770 gps gps
     mkdir /dev/vendor/location/xtwifi 0770 gps gps
 
-    #Create directory for hostapd
-    mkdir /data/hostapd 0770 system wifi
-
     mkdir /data/vendor/audio/ 0770 media audio
 
     # Create a folder for audio delta files
@@ -227,9 +224,6 @@ on post-fs-data
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
 
     setprop vold.post_fs_data_done 1
-
-    #Create a folder for SRS to be able to create a usercfg file
-    mkdir /data/data/media 0770 media media
 
     #Create FM dir for patchdownloader
     mkdir /data/vendor/fm 0770 system system
@@ -267,10 +261,6 @@ on post-fs-data
     #mkdir /data/vendor/qti-logkit/socket-privileged/ 2770 system system
     #mkdir /data/vendor/qti-logkit/socket-public/ 2750 system diag
     #mkdir /data/vendor/qti-logkit/logdata/ 2750 system shell
-
-    #Create SWAP related dirs
-    mkdir /data/system/swap 0770 root system
-    chmod 2770 /data/system/swap
 
     # set aggressive read ahead for dm-0 and dm-1 during boot up
     write /sys/block/dm-0/queue/read_ahead_kb 2048
