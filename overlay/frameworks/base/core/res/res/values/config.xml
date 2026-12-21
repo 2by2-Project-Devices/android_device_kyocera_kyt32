@@ -271,7 +271,9 @@
     <bool name="config_wifiDisplaySupportsProtectedBuffers">true</bool>
 
     <!-- Is the device capable of hot swapping an UICC Card -->
-    <bool name="config_hotswapCapable">true</bool>
+    <!-- The modem only picks up a newly inserted SIM after a reboot, so
+         ask the user to restart when the SIM changes. -->
+    <bool name="config_hotswapCapable">false</bool>
 
     <!-- Config determines whether to update phone object when voice registration
          state changes. Voice radio tech change will always trigger an update of
