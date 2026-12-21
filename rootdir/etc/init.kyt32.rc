@@ -14,6 +14,10 @@ on boot
     chown system system /dev/leds-ledlight
     chmod 0660 /dev/leds-ledlight
 
+    # Touchscreen
+    chown system system /sys/bus/i2c/devices/3-0024/easy_wakeup_gesture
+    chmod 0660 /sys/bus/i2c/devices/3-0024/easy_wakeup_gesture
+
     # Vibrator
     chown system system /sys/class/timed_output/vibrator/enable
 

@@ -117,6 +117,7 @@ BOARD_ROOT_EXTRA_SYMLINKS := \
     /mnt/vendor/persist:/persist
 
 # Power
+TARGET_TAP_TO_WAKE_NODE := "/sys/bus/i2c/devices/3-0024/easy_wakeup_gesture"
 TARGET_USES_INTERACTION_BOOST := true
 
 # Qualcomm support
