@@ -2329,6 +2329,9 @@ case "$target" in
 
                 # Set Memory parameters
                 #configure_memory_parameters
+
+                # Nothing else sets up zram on this tree
+                configure_zram_parameters
             ;;
             *)
 
