@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources>
+    <!-- RegulatoryInfoDisplayActivity reads this from the manifest, where an RRO
+         does not apply, so it has to be built into Settings. -->
+    <bool name="config_show_regulatory_info">true</bool>
+</resources>

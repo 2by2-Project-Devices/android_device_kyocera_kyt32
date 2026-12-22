@@ -12,9 +12,11 @@ $(call inherit-product, vendor/kyocera/kyt32/kyt32-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage \
+    $(LOCAL_PATH)/overlay-static
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay-static
 
 # Properties
 -include $(LOCAL_PATH)/properties.mk
@@ -245,6 +247,10 @@ PRODUCT_PACKAGES += \
 
 # Recovery
 TARGET_RECOVERY_DENSITY := xhdpi
+
+# Regulatory info
+PRODUCT_PACKAGES += \
+    RegulatoryInfoOverlay
 
 # RenderScript
 PRODUCT_PACKAGES += \
