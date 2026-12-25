@@ -127,7 +127,6 @@ service vendor.wcnss-service /vendor/bin/wcnss_service
     oneshot
 
 on charger
-    setprop sys.usb.configfs 0
     setprop persist.sys.usb.config mass_storage
     start vendor.qcom-post-boot
 
