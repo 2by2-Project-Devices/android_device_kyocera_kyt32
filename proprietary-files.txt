@@ -1804,8 +1804,6 @@ vendor/firmware/a300_pm4.fw
 vendor/firmware/a330_pfp.fw
 vendor/firmware/a330_pm4.fw
 vendor/firmware/a530_gpmu.fw2
-vendor/firmware/a530_pfp.fw
-vendor/firmware/a530_pm4.fw
 vendor/firmware/a530v1_pfp.fw
 vendor/firmware/a530v1_pm4.fw
 vendor/firmware/a530v2_seq.fw2
@@ -1829,3 +1827,7 @@ vendor/lib/libril.so
 vendor/lib/librilutils.so
 vendor/lib64/libril.so
 vendor/lib64/librilutils.so
+
+# Graphics (Microcode) - from linux-firmware f48fec44127f
+vendor/firmware/a530_pfp.fw|3088ca3e627e4d6d7954a9a0bdd1da0ba934bb4f
+vendor/firmware/a530_pm4.fw|5741a28752355b478d455635bab008028ff7e1c6
