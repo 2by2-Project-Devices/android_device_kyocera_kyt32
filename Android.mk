@@ -70,6 +70,7 @@ ALL_DEFAULT_INSTALLED_MODULES += $(WIFI_SYMLINKS)
 
 # hardware/qcom-caf/msm8953 is not the variant of this platform, so its own
 # Android.mk does not include these.
+include hardware/qcom-caf/msm8953/audio/Android.mk
 include hardware/qcom-caf/msm8953/media/Android.mk
 
 endif

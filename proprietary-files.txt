@@ -112,7 +112,6 @@ vendor/etc/acdbdata/QRD/msm8952-sku2-snd-card/QRD_SKU2_Headset_cal.acdb
 vendor/etc/acdbdata/QRD/msm8952-sku2-snd-card/QRD_SKU2_Speaker_cal.acdb
 vendor/etc/apdr.conf
 vendor/etc/audio_output_policy.conf
-vendor/etc/audio_platform_info.xml
 vendor/etc/audio_tuning_mixer.txt
 vendor/etc/camera/camera_config.xml
 vendor/etc/camera/csidtg_camera.xml
@@ -190,7 +189,6 @@ vendor/etc/izat.conf
 vendor/etc/lowi.conf
 vendor/etc/mixer_paths.xml
 vendor/etc/mixer_paths_kfbm.xml
-vendor/etc/mixer_paths_mtp.xml
 vendor/etc/mixer_paths_qrd_sku1.xml
 vendor/etc/mixer_paths_qrd_sku2.xml
 vendor/etc/mixer_paths_qrd_skuh.xml
@@ -210,8 +208,6 @@ vendor/etc/perf/perf-profile1.conf
 vendor/etc/perf/perfboostsconfig.xml
 vendor/etc/sap.conf
 vendor/etc/sensors/hals.conf
-vendor/etc/sound_trigger_mixer_paths.xml
-vendor/etc/sound_trigger_platform_info.xml
 vendor/etc/thermal-engine.conf
 vendor/etc/wifi/WCNSS_qcom_cfg.ini:vendor/firmware/wlan/prima/WCNSS_qcom_cfg.ini
 vendor/etc/wifi/WCNSS_qcom_wlan_nv.bin
@@ -240,7 +236,6 @@ vendor/lib/hw/android.hardware.gnss@1.0-impl-qti.so
 vendor/lib/hw/camera.msm8937.so
 vendor/lib/hw/gatekeeper.msm8937.so
 vendor/lib/hw/keystore.msm8937.so
-vendor/lib/hw/sound_trigger.primary.msm8937.so
 vendor/lib/hw/thermal.msm8937.so
 vendor/lib/hw/vendor.kyocera.hardware.sensors@1.0-impl.so
 vendor/lib/hw/vendor.qti.gnss@1.0-impl.so
@@ -302,7 +297,7 @@ vendor/lib/libadsp_default_listener.so
 vendor/lib/libadsprpc.so
 vendor/lib/libaudcal.so
 vendor/lib/libaudioalsa.so
-vendor/lib/libaudioparsers.so
+-vendor/lib/libaudioparsers.so
 vendor/lib/libbt-hidlclient.so
 vendor/lib/libbtnv.so
 vendor/lib/libcamerahal_gyro.so
@@ -1574,7 +1569,6 @@ vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
 vendor/lib64/hw/android.hardware.gnss@1.0-impl-qti.so
 vendor/lib64/hw/gatekeeper.msm8937.so
 vendor/lib64/hw/keystore.msm8937.so
-vendor/lib64/hw/sound_trigger.primary.msm8937.so
 vendor/lib64/hw/thermal.msm8937.so
 vendor/lib64/hw/vendor.kyocera.hardware.sensors@1.0-impl.so
 vendor/lib64/hw/vendor.qti.gnss@1.0-impl.so
@@ -1614,7 +1608,7 @@ vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
 vendor/lib64/libaudcal.so
 vendor/lib64/libaudioalsa.so
-vendor/lib64/libaudioparsers.so
+-vendor/lib64/libaudioparsers.so
 vendor/lib64/libbt-hidlclient.so
 vendor/lib64/libbtnv.so
 vendor/lib64/libcdsprpc.so
