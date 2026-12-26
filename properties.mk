@@ -45,11 +45,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     bluetooth.hfp.client=1 \
     vendor.bluetooth.soc=smd
 
-# BPF: libbpf_android ignores 4.9 on devices launched before P. The kernel has
-# no qtaguid to fall back to.
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.kernel.ebpf.supported=true
-
 # Camera
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1 \
