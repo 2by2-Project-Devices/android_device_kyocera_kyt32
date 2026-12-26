@@ -379,4 +379,5 @@
             <instance>imsradio0</instance>
         </interface>
     </hal>
+    <kernel target-level="5"/>
 </manifest>
