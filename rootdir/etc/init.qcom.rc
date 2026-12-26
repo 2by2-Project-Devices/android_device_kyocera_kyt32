@@ -37,6 +37,9 @@ on early-init
 on init
     export MKE2FS_CONFIG /vendor/etc/mke2fs.stock.conf
 
+    # RPMB is a character device on msm-4.19, librpmb opens the old path
+    symlink /dev/mmcblk0rpmb /dev/block/mmcblk0rpmb
+
     mkdir /dev/socket/netmgr 0750 radio radio
 
     # Create cgroup mount point for memory

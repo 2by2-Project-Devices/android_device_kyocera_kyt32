@@ -1,0 +1,2 @@
+# RPMB
+allow tee rpmb_device:lnk_file r_file_perms;

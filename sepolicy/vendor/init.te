@@ -1,0 +1,2 @@
+# RPMB
+allow init rpmb_device:lnk_file create;
