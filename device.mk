@@ -147,7 +147,9 @@ PRODUCT_PACKAGES += \
 # HIDL
 PRODUCT_PACKAGES += \
     libhidltransport \
-    libhwbinder
+    libhidltransport.vendor \
+    libhwbinder \
+    libhwbinder.vendor
 
 # HW crypto
 PRODUCT_PACKAGES += \
@@ -294,6 +296,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     TimeKeep \
     timekeep
+
+# Treble
+PRODUCT_PACKAGES += \
+    libstdc++.vendor
 
 # Trust HAL
 PRODUCT_PACKAGES += \
