@@ -1351,8 +1351,8 @@ vendor/lib/libmmcamera_eebinparse.so
 vendor/lib/libmmcamera_eeprom_util.so
 vendor/lib/libmmcamera_eztune_module.so
 vendor/lib/libmmcamera_facedetection_lib.so
-vendor/lib/libmmcamera_faceproc.so
-vendor/lib/libmmcamera_faceproc2.so
+vendor/lib/libmmcamera_faceproc.so;DISABLE_CHECKELF
+vendor/lib/libmmcamera_faceproc2.so;DISABLE_CHECKELF
 vendor/lib/libmmcamera_hdr_gb_lib.so
 vendor/lib/libmmcamera_imglib.so
 vendor/lib/libmmcamera_imx214.so
@@ -1763,7 +1763,7 @@ vendor/lib/egl/libq3dtools_adreno.so;DISABLE_CHECKELF|b4b7bda387620de5f6ea2a2940
 vendor/lib/libC2D2.so|c04a5ac1e576f63ebe91aba14bf917ee9e382be0
 vendor/lib/libCB.so;DISABLE_CHECKELF|6574501e0e342bac74044afc48b33f5119712417
 vendor/lib/libOpenCL.so|9ee3900265f9b855f526c0ce4fcfdaed51d62003
-vendor/lib/libRSDriver_adreno.so|374bce395a719d37638f8e92a4abd691f632298f
+vendor/lib/libRSDriver_adreno.so;DISABLE_CHECKELF|374bce395a719d37638f8e92a4abd691f632298f
 vendor/lib/libadreno_utils.so|3a09e6720121f5b459a1fc7f9639b632da5832ec
 vendor/lib/libbccQTI.so|124156259b7900ac44c48dd9cf83b210d02d8c9d
 vendor/lib/libc2d30_bltlib.so|4a486823ef2a9ea14f4f02c9eb9053ac5fb028af
@@ -1780,11 +1780,11 @@ vendor/lib64/egl/libGLESv1_CM_adreno.so;DISABLE_CHECKELF|0adf2e094afdc3476198ef8
 vendor/lib64/egl/libGLESv2_adreno.so|8fa5c6c8aa784e5937152faea13721ac269deb8f
 vendor/lib64/egl/libQTapGLES.so|104e9cec67678174b92a698849aa2bcf52ba46ce
 vendor/lib64/egl/libq3dtools_adreno.so;DISABLE_CHECKELF|8f6043f22c23c76e7e17bc9642957f648bec1e50
-vendor/lib64/hw/vulkan.msm8937.so|87d7ad3012b60b82abcf012f34ebc1df891e3160
+vendor/lib64/hw/vulkan.msm8937.so;DISABLE_CHECKELF|87d7ad3012b60b82abcf012f34ebc1df891e3160
 vendor/lib64/libC2D2.so|ff2d4947c7924376ff66517461246d238e221e05
 vendor/lib64/libCB.so;DISABLE_CHECKELF|4ad8d9acb6061493541a9fb3d51b1af320474aa0
 vendor/lib64/libOpenCL.so|84c7d8be13885c9346f73c09aaaedc3bce7667d9
-vendor/lib64/libRSDriver_adreno.so|70d81a6c04992902980fede405c3ae5a90823bd9
+vendor/lib64/libRSDriver_adreno.so;DISABLE_CHECKELF|70d81a6c04992902980fede405c3ae5a90823bd9
 vendor/lib64/libadreno_utils.so|04b3878ea84a99f133934580adfd6905f6cc102b
 vendor/lib64/libbccQTI.so|e79ba0450ce215bfb81e518cce310f378314b4e5
 vendor/lib64/libc2d30_bltlib.so|644a88f490cc883492d94b9f581127fb33f51415
@@ -1811,8 +1811,10 @@ vendor/lib64/libtinyxml2_1.so|56d4d5d0ea010f951de219c7b9fd2c9695a5b9d2
 # RIL - stock libril (Kyocera RIL_CardStatus is 416 bytes, AOSP libril expects 408)
 vendor/bin/hw/rild
 vendor/etc/init/rild.rc
+vendor/lib/libreference-ril.so
 vendor/lib/libril.so
 vendor/lib/librilutils.so
+vendor/lib64/libreference-ril.so
 vendor/lib64/libril.so
 vendor/lib64/librilutils.so
 
