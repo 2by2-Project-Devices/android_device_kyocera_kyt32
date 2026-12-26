@@ -17,8 +17,8 @@ import struct
 
 # KYT32 has no fastboot mode and the bootloader power-on write-protects the
 # boot/recovery partitions on a normal boot, so the recovery partition can
-# only be updated from within recovery. Ship recovery.img in the OTA package
-# and flash it during install.
+# only be updated from within recovery. Flash the recovery.img of the OTA
+# package during install.
 
 RECOVERY_PARTITION = "/dev/block/bootdevice/by-name/recovery"
 
@@ -103,12 +103,7 @@ run_program("/tmp/create_super.sh", "%s") == "0" ||
                           info.info_dict["super_system_device_size"])
 
 def FullOTA_InstallEnd(info):
-  try:
-    data = info.input_zip.read("IMAGES/recovery.img")
-  except KeyError:
-    print("WARNING: IMAGES/recovery.img not found; not flashing recovery")
-    return
-  common.ZipWriteStr(info.output_zip, "recovery.img", data)
+  # The build system has already added recovery.img to the package.
   info.script.Print("Flashing recovery...")
   info.script.AppendExtra('package_extract_file("recovery.img", "%s");' %
                           RECOVERY_PARTITION)
