@@ -8,9 +8,6 @@
 # Partitions
 /dev/block/platform/soc/7824900\.sdhci/by-name/logdump   u:object_r:metadata_block_device:s0
 
-# RPMB
-/dev/mmcblk0rpmb                                         u:object_r:rpmb_device:s0
-
 # Rmts
 /sys/kernel/debug/rmt_storage(/.*)?                      u:object_r:debugfs_rmt:s0
 
