@@ -46,7 +46,7 @@ PRODUCT_PACKAGES += \
     libqcompostprocbundle \
     libqcomvisualizer \
     libqcomvoiceprocessing \
-    libqti_vndfwk_detect_kyt32 \
+    libqti_vndfwk_detect.vendor \
     libvolumelistener \
     tinymix
 

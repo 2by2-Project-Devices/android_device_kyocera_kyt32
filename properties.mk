@@ -123,6 +123,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.qti.core_ctl_max_cpu=4 \
     ro.vendor.qti.core_ctl_min_cpu=2
 
+# Qualcomm
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.vendor.qti.va_aosp.support=1
+
 # RIL
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.data.mode=concurrent \
