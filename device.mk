@@ -90,7 +90,7 @@ PRODUCT_COPY_FILES += \
 # Display
 PRODUCT_PACKAGES += \
     gralloc.msm8937 \
-    hwcomposer.msm8937 \
+    hwcomposer.qcom \
     libtinyxml \
     libvulkan \
     memtrack.msm8937
