@@ -41,7 +41,8 @@ fail() {
 }
 
 SYSTEM=$(partition system)
-[ -b "$SYSTEM" ] || fail "partitions not found"
+LOGDUMP=$(partition logdump)
+[ -b "$SYSTEM" ] && [ -b "$LOGDUMP" ] || fail "partitions not found"
 [ "$(blockdev --getsize64 $SYSTEM)" = "$1" ] || fail "unexpected size of system"
 
 # device-mapper can not claim a partition that is mounted.
@@ -57,6 +58,12 @@ done
 mkdir -p /dev/block/by-name
 ln -sf $SYSTEM /dev/block/by-name/system
 grep -q androidboot.super_partition= /proc/cmdline || ln -sf $SYSTEM /dev/block/by-name/super
+
+# Android formats /metadata only when the partition is blank. Clear logdump
+# unless it has an ext4 magic number.
+if [ "$(dd if=$LOGDUMP bs=2 skip=540 count=1 2>/dev/null | xxd -p)" != 53ef ]; then
+    dd if=/dev/zero of=$LOGDUMP bs=4096 count=256 conv=fsync 2>/dev/null || fail "cannot write $LOGDUMP"
+fi
 
 [ "$(dd if=$SYSTEM bs=4096 skip=1 count=1 2>/dev/null | head -c 4)" = "gDla" ] && exit 0
 
