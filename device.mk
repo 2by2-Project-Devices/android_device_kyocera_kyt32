@@ -108,7 +108,7 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl:64 \
     android.hardware.drm@1.0-service \
-    android.hardware.drm@1.3-service.clearkey
+    android.hardware.drm-service.clearkey
 
 # Dynamic Partitions
 PRODUCT_BUILD_SUPER_PARTITION := false
