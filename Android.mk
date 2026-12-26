@@ -68,17 +68,4 @@ $(WIFI_SYMLINKS): $(LOCAL_INSTALLED_MODULE)
 
 ALL_DEFAULT_INSTALLED_MODULES += $(WIFI_SYMLINKS)
 
-# hardware/qcom-caf/msm8953 is not the variant of this platform, so its own
-# Android.mk does not include these.
-include hardware/qcom-caf/msm8953/audio/Android.mk
-
-# msm-4.9 is the newest kernel that the media HAL knows. The vidc driver of
-# msm-4.19 still has that interface, include/ covers the differences.
-KYT32_KERNEL_VERSION := $(TARGET_KERNEL_VERSION)
-TARGET_KERNEL_VERSION := 4.9
-TARGET_SPECIFIC_HEADER_PATH := device/kyocera/kyt32/include
-include hardware/qcom-caf/msm8953/media/Android.mk
-TARGET_KERNEL_VERSION := $(KYT32_KERNEL_VERSION)
-TARGET_SPECIFIC_HEADER_PATH :=
-
 endif
