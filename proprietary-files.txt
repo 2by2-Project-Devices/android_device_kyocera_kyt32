@@ -60,7 +60,6 @@ vendor/bin/qti
 vendor/bin/rmt_storage
 vendor/bin/sensors_fwup
 vendor/bin/slim_daemon
-vendor/bin/tftp_server
 vendor/bin/thermal-engine
 vendor/bin/vbatt_pa_init
 vendor/bin/wcnss_filter
@@ -1484,12 +1483,8 @@ vendor/lib/libqdi.so
 vendor/lib/libqdp.so
 vendor/lib/libqisl.so
 vendor/lib/libqmi.so
-vendor/lib/libqmi_cci.so
 vendor/lib/libqmi_client_helper.so
 vendor/lib/libqmi_client_qmux.so
-vendor/lib/libqmi_common_so.so
-vendor/lib/libqmi_csi.so
-vendor/lib/libqmi_encdec.so
 vendor/lib/libqmiservices.so
 vendor/lib/libqomx_core.so
 vendor/lib/libqomx_jpegdec.so
@@ -1517,7 +1512,6 @@ vendor/lib/libsensor_reg.so
 vendor/lib/libsensors_utils.so
 vendor/lib/libsettings.so
 vendor/lib/libslimclient.so
-vendor/lib/libsmemlog.so
 vendor/lib/libsmwrapper.so
 vendor/lib/libssd.so
 vendor/lib/libsubsystem_control.so
@@ -1675,12 +1669,8 @@ vendor/lib64/libqdi.so
 vendor/lib64/libqdp.so
 vendor/lib64/libqisl.so
 vendor/lib64/libqmi.so
-vendor/lib64/libqmi_cci.so
 vendor/lib64/libqmi_client_helper.so
 vendor/lib64/libqmi_client_qmux.so
-vendor/lib64/libqmi_common_so.so
-vendor/lib64/libqmi_csi.so
-vendor/lib64/libqmi_encdec.so
 vendor/lib64/libqmiservices.so
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/libqti-perfd.so
@@ -1703,7 +1693,6 @@ vendor/lib64/libsensor_reg.so
 vendor/lib64/libsensors_utils.so
 vendor/lib64/libsettings.so
 vendor/lib64/libslimclient.so
-vendor/lib64/libsmemlog.so
 vendor/lib64/libssd.so
 vendor/lib64/libsubsystem_control.so
 vendor/lib64/libswvdec.so
@@ -1830,3 +1819,16 @@ vendor/lib64/librilutils.so
 # Graphics (Microcode) - from linux-firmware f48fec44127f
 vendor/firmware/a530_pfp.fw|3088ca3e627e4d6d7954a9a0bdd1da0ba934bb4f
 vendor/firmware/a530_pm4.fw|5741a28752355b478d455635bab008028ff7e1c6
+
+# QMI - from Mi-Thorium mithorium-common-4.19 (a15_qpr2/master 7dcd4a3)
+vendor/bin/qrtr-ns|fe455714b0453213d46db7a360a9d529817c0aea
+vendor/bin/tftp_server|791ed02bb98d7601601ae586f85dc4a986451e10
+vendor/lib/libqmi_cci.so|2e1db9b9ed2d90dc33f5cfc092a8a1ce8b062570
+vendor/lib/libqmi_common_so.so|0b98a2ad1eda93936c0eb80b1a2132bd4e180e47
+vendor/lib/libqmi_encdec.so|828f79867e14b2e2771bf8a966c00a231b0cb6e8
+vendor/lib64/libqmi_cci.so|dd90447e671ee30cead142804f93a619f1b64da8
+vendor/lib64/libqmi_common_so.so|46ca6d59786e7456f8b3110e1fef00998cf3468e
+vendor/lib64/libqmi_csi.so|deec25224e1444085a042ea3eca22758ea4d7375
+vendor/lib64/libqmi_encdec.so|edbc5fb1479a801e8d7d9d93822ec9f2df0fcb13
+vendor/lib64/libqrtr.so|cac0f706f37e5ebb972cdb80343294c311aaf44f
+vendor/lib64/libqsocket.so|33edcc79436a4bfc59d59b715f61dff5d98eec6d
