@@ -42,6 +42,10 @@ function blob_fixup() {
             "${PATCHELF}" --add-needed "libexidx_shim.so" "${2}"
             ;;
 
+        vendor/lib/libpredtm.so | vendor/lib/libpredtm_hw.so | vendor/lib64/libpredtm.so | vendor/lib64/libpredtm_hw.so)
+            "${PATCHELF}" --replace-needed libnativehelper.so libjnithrow_shim.so "${2}"
+            ;;
+
         vendor/lib/libprotobuf-cpp-full-oreo.so | vendor/lib64/libprotobuf-cpp-full-oreo.so)
             "${PATCHELF}" --set-soname libprotobuf-cpp-full-oreo.so "${2}"
             ;;

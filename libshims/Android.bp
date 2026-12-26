@@ -13,6 +13,13 @@ cc_library_shared {
 }
 
 cc_library_shared {
+    name: "libjnithrow_shim",
+    vendor: true,
+    srcs: ["jni_throw.c"],
+    header_libs: ["jni_headers"],
+}
+
+cc_library_shared {
     name: "libkyt32_compat",
     vendor: true,
     srcs: ["kyt32_compat.cpp"],

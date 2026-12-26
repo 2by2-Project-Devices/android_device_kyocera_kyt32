@@ -271,6 +271,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libcutils_shim \
     libexidx_shim \
+    libjnithrow_shim \
     libkyt32_compat
 
 # Soong namespaces
