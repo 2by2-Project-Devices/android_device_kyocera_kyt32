@@ -17,6 +17,10 @@ $(call inherit-product, device/kyocera/kyt3x/kyt33/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 
+# WitAqua stuff
+PROCESSOR_INFO := Qualcomm Snapdragon 625
+WITAQUA_MAINTAINER := kailua
+
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_kyt33
 PRODUCT_DEVICE := kyt33
