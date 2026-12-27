@@ -137,10 +137,6 @@ $(foreach p, $(call to-upper, $(TREBLE_PARTITIONS)), \
 
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 838860800
 
-# Power
-TARGET_TAP_TO_WAKE_NODE := "/sys/bus/i2c/devices/3-0024/easy_wakeup_gesture"
-TARGET_USES_INTERACTION_BOOST := true
-
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
 
@@ -157,6 +153,7 @@ VENDOR_SECURITY_PATCH := 2018-07-01
 
 # SELinux
 include device/lineage/sepolicy/libion/sepolicy.mk
+include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

@@ -103,3 +103,5 @@ on property:init.svc_debug_pid.vendor.disp_ctrl=*
 # Perf
 on property:vendor.post_boot.parsed=1
     setprop sys.post_boot.parsed 1
+    # Enable PowerHAL hint processing
+    setprop vendor.powerhal.init 1
