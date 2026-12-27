@@ -15,7 +15,7 @@ AB_OTA_UPDATER := false
 $(call inherit-product, device/kyocera/kyt32/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_kyt32
