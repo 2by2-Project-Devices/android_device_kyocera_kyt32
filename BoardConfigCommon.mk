@@ -4,18 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/kyocera/kyt32
-USES_DEVICE_KYOCERA_KYT32 := true
-
-# Assert
-TARGET_OTA_ASSERT_DEVICE := KYT32,kyt32
+COMMON_PATH := device/kyocera/kyt3x
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := MSM8937
 TARGET_NO_BOOTLOADER := true
-
-# Platform
-TARGET_BOARD_PLATFORM := msm8937
 
 # Architecture
 TARGET_ARCH := arm64
@@ -46,7 +38,7 @@ BOARD_USES_ALSA_AUDIO := true
 USE_CUSTOM_AUDIO_POLICY := 1
 
 # Bluetooth
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(COMMON_PATH)/bluetooth
 
 # Boot animation
 TARGET_BOOTANIMATION_HALF_RES := true
@@ -67,12 +59,12 @@ TARGET_USES_ION := true
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix_legacy.xml \
-    $(DEVICE_PATH)/compatibility_framework_matrix.xml
-DEVICE_FRAMEWORK_MANIFEST_FILE := $(DEVICE_PATH)/framework_manifest.xml
-DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
-DEVICE_MATRIX_FILE   := $(DEVICE_PATH)/compatibility_matrix.xml
+    $(COMMON_PATH)/compatibility_framework_matrix.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := $(COMMON_PATH)/framework_manifest.xml
+DEVICE_MANIFEST_FILE := $(COMMON_PATH)/manifest.xml
+DEVICE_MATRIX_FILE   := $(COMMON_PATH)/compatibility_matrix.xml
 TARGET_FS_CONFIG_GEN += \
-    $(DEVICE_PATH)/config.fs
+    $(COMMON_PATH)/config.fs
 
 # Kernel
 BOARD_KERNEL_BASE := 0x80000000
@@ -89,7 +81,6 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 
 TARGET_KERNEL_CLANG_VERSION := r563880c
-TARGET_KERNEL_CONFIG := KYT32_defconfig
 TARGET_KERNEL_SOURCE := kernel/kyocera/msm8953
 TARGET_KERNEL_VERSION := 4.19
 
@@ -103,8 +94,6 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := false
 BOARD_ROOT_EXTRA_FOLDERS := dsp firmware pstore
-BOARD_ROOT_EXTRA_SYMLINKS := \
-    /mnt/vendor/persist:/persist
 
 # Partitions - dynamic
 SSI_PARTITIONS := product system system_ext
@@ -117,7 +106,6 @@ $(foreach p, $(call to-upper, $(ALL_PARTITIONS)), \
 
 BOARD_SUPER_PARTITION_BLOCK_DEVICES := system
 BOARD_SUPER_PARTITION_METADATA_DEVICE := system
-BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 5368709120
 BOARD_SUPER_PARTITION_SIZE := $(BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE)
 
 BOARD_SUPER_PARTITION_GROUPS := kyocera_dynamic_partitions
@@ -135,31 +123,26 @@ $(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
 $(foreach p, $(call to-upper, $(TREBLE_PARTITIONS)), \
     $(eval BOARD_$(p)IMAGE_PARTITION_RESERVED_SIZE := 41943040)) # 40 MB
 
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 838860800
-
 # Properties
-TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+TARGET_PRODUCT_PROP += $(COMMON_PATH)/product.prop
 
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
 
 # Recovery
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
 # Releasetools
-TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
-
-# Security patch level
-VENDOR_SECURITY_PATCH := 2018-07-01
+TARGET_RELEASETOOLS_EXTENSIONS := $(COMMON_PATH)
 
 # SELinux
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Treble
@@ -183,4 +166,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
-include vendor/kyocera/kyt32/BoardConfigVendor.mk
+include vendor/kyocera/kyt3x/BoardConfigVendor.mk

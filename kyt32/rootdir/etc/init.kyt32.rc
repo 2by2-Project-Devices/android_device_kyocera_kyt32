@@ -1,0 +1,40 @@
+# KYOCERA KYT32 device specific init
+
+service vendor.disp_ctrl /vendor/bin/disp_ctrl
+    class core
+    oneshot
+
+service vendor.vbatt_pa_init /vendor/bin/vbatt_pa_init
+    class late_start
+    user root
+    group system
+    oneshot
+
+# Sensors
+on boot
+    chown system system /dev/dailys_io_pedom
+    chmod 0660 /dev/dailys_io_pedom
+    chown system system /dev/dailys_io_vehicle
+    chmod 0660 /dev/dailys_io_vehicle
+    chown system system /dev/dailys_io_iwifi
+    chmod 0660 /dev/dailys_io_iwifi
+    chown system system /dev/tapdetect
+    chmod 0660 /dev/tapdetect
+    chown system system /dev/vhdetect_io
+    chmod 0660 /dev/vhdetect_io
+    chown system system /dev/kc_motion_sensor_io
+    chmod 0660 /dev/kc_motion_sensor_io
+    chown system system /dev/als_sensor
+    chmod 0660 /dev/als_sensor
+    chown system system /dev/ps_sensor
+    chmod 0660 /dev/ps_sensor
+    chown system system /dev/gs_sensor
+    chmod 0660 /dev/gs_sensor
+    chown system system /dev/underwater_detect
+    chmod 0660 /dev/underwater_detect
+    chown system system /dev/touch_submergence
+    chmod 0660 /dev/touch_submergence
+
+# kcpdsm
+on property:init.svc_debug_pid.vendor.disp_ctrl=*
+    write /sys/kernel/kcpdsm/disp_ctrl ${init.svc_debug_pid.vendor.disp_ctrl}

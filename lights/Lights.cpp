@@ -6,7 +6,7 @@
  * Copyright (C) 2020-2022 The LineageOS Project
  */
 
-#define LOG_TAG "android.hardware.lights-service.kyt32"
+#define LOG_TAG "android.hardware.lights-service.kyt3x"
 
 #include "Lights.h"
 #include <android-base/file.h>

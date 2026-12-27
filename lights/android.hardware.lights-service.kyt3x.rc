@@ -5,7 +5,7 @@ on boot
     chown system system /dev/leds-ledlight
     chmod 660 /dev/leds-ledlight
 
-service vendor.light /vendor/bin/hw/android.hardware.lights-service.kyt32
+service vendor.light /vendor/bin/hw/android.hardware.lights-service.kyt3x
     class hal
     user system
     group system

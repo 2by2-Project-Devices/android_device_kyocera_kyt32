@@ -14,13 +14,14 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/kyocera/kyt32',
+    'device/kyocera/kyt3x',
     'hardware/qcom-caf/msm8953',
     'hardware/qcom-caf/wlan',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
 ]
 
+# The device modules use these too, for the blobs that differ between devices
 blob_fixups: blob_fixups_user_type = {
     (
         'vendor/bin/ATFWD-daemon',
@@ -62,7 +63,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/android.hardware.drm@1.0-service.widevine': blob_fixup()
         .patchelf_version('0_9')
         .replace_needed('android.hidl.base@1.0.so', 'libhidlbase-v32.so')
-        .add_needed('libkyt32_compat.so'),
+        .add_needed('libkyt3x_compat.so'),
     (
         'vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service',
         'vendor/lib/com.qualcomm.qti.ant@1.0.so',
@@ -118,7 +119,7 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .patchelf_version('0_9')
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
-        .add_needed('libkyt32_compat.so'),
+        .add_needed('libkyt3x_compat.so'),
     (
         'vendor/lib/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so',
         'vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so',
@@ -202,7 +203,7 @@ blob_fixups: blob_fixups_user_type = {
         .patchelf_version('0_9')
         .remove_needed('android.hidl.base@1.0.so')
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
-        .add_needed('libkyt32_compat.so'),
+        .add_needed('libkyt3x_compat.so'),
     'vendor/lib64/libril-qc-qmi-1.so': blob_fixup()
         .patchelf_version('0_9')
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
@@ -210,7 +211,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'kyt32',
+    'kyt3x',
     'kyocera',
     blob_fixups=blob_fixups,
     namespace_imports=namespace_imports,

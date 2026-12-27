@@ -13,9 +13,9 @@ cc_library_shared {
 }
 
 cc_library_shared {
-    name: "libkyt32_compat",
+    name: "libkyt3x_compat",
     vendor: true,
-    srcs: ["kyt32_compat.cpp"],
+    srcs: ["kyt3x_compat.cpp"],
     shared_libs: [
         "android.frameworks.sensorservice@1.0",
         "android.hardware.gnss@1.0",

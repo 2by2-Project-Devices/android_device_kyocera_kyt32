@@ -189,23 +189,6 @@
         </interface>
     </hal>
     <hal format="hidl">
-        <name>vendor.kyocera.hardware.sensors</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IMotionDetectSensorExt</name>
-            <instance>default</instance>
-        </interface>
-        <interface>
-            <name>ISensorsExt</name>
-            <instance>default</instance>
-        </interface>
-        <interface>
-            <name>IUnderwaterDetectSensorExt</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="hidl">
         <name>vendor.qti.gnss</name>
         <transport>hwbinder</transport>
         <version>1.0</version>

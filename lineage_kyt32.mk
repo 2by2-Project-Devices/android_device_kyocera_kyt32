@@ -12,7 +12,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_n_mr1.mk
 
 # Inherit from KYT32 device
 AB_OTA_UPDATER := false
-$(call inherit-product, device/kyocera/kyt32/device.mk)
+$(call inherit-product, device/kyocera/kyt3x/kyt32/device.mk)
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet.mk)

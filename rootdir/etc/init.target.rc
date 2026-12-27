@@ -27,7 +27,7 @@
 #
 #
 
-import /vendor/etc/init/hw/init.kyt32.rc
+import /vendor/etc/init/hw/init.kyt3x.rc
 
 on early-init
     mkdir /firmware 0771 system system
