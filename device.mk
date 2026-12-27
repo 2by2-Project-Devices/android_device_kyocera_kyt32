@@ -18,9 +18,6 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay-static
 
-# Properties
--include $(LOCAL_PATH)/properties.mk
-
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
 
@@ -109,9 +106,6 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
-
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.fastbootd.available=true
 
 # Filesystem
 PRODUCT_PACKAGES += \

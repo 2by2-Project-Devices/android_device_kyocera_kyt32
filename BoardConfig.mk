@@ -137,6 +137,9 @@ $(foreach p, $(call to-upper, $(TREBLE_PARTITIONS)), \
 
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 838860800
 
+# Properties
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
 
