@@ -153,6 +153,9 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .patchelf_version('0_9')
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    # QCamera2Factory() hardcodes CAMERA_DEVICE_API_VERSION_1_0, use 3_0
+    'vendor/lib/hw/camera.msm8937.so': blob_fixup()
+        .sig_replace('4F F4 80 71 00 22 A0 60', '4F F4 40 71 00 22 A0 60'),
     'vendor/lib/libfastcvopt.so': blob_fixup()
         .patchelf_version('0_9')
         .add_needed('libexidx_shim.so'),
