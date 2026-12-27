@@ -253,6 +253,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
+    init.camera.kyt32.rc \
     init.kyt32.rc \
     init.qcom.rc \
     init.qcom.usb.rc \

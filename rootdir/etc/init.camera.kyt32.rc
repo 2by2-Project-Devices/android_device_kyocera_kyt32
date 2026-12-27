@@ -1,0 +1,23 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# mm-qcamera-daemon gets the gyroscope from the HIDL ISensorManager, which
+# system_server registers late in the boot. It aborts when it has to wait for
+# more than 6 seconds, so do not let the provider open the cameras before that.
+#
+# There is no interface line, because hwservicemanager would start the service
+# as soon as cameraserver looks for it.
+service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provider@2.4-service
+    override
+    disabled
+    class hal
+    user cameraserver
+    group audio camera input drmrpc
+    ioprio rt 4
+    capabilities SYS_NICE
+    task_profiles CameraServiceCapacity MaxPerformance
+
+on property:sys.boot_completed=1
+    start vendor.camera-provider-2-4
