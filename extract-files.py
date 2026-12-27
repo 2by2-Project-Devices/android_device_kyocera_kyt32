@@ -83,6 +83,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/vendor.qti.hardware.radio.uim@1.0_vendor.so',
         'vendor/lib/vendor.qti.hardware.radio.uim_remote_client@1.0_vendor.so',
         'vendor/lib/vendor.qti.hardware.radio.uim_remote_server@1.0_vendor.so',
+        'vendor/lib/vendor.qti.hardware.sensorscalibrate@1.0.so',
         'vendor/lib/vendor.qti.hardware.tui_comm@1.0_vendor.so',
         'vendor/lib64/com.qualcomm.qti.ant@1.0.so',
         'vendor/lib64/com.qualcomm.qti.ant@1.0_vendor.so',
@@ -105,6 +106,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.qti.hardware.radio.uim@1.0_vendor.so',
         'vendor/lib64/vendor.qti.hardware.radio.uim_remote_client@1.0_vendor.so',
         'vendor/lib64/vendor.qti.hardware.radio.uim_remote_server@1.0_vendor.so',
+        'vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so',
         'vendor/lib64/vendor.qti.hardware.tui_comm@1.0_vendor.so',
     ): blob_fixup()
         .patchelf_version('0_9')
@@ -148,7 +150,10 @@ blob_fixups: blob_fixups_user_type = {
         .patchelf_version('0_9')
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     # QCamera2Factory() hardcodes CAMERA_DEVICE_API_VERSION_1_0, use 3_0
-    'vendor/lib/hw/camera.msm8937.so': blob_fixup()
+    (
+        'vendor/lib/hw/camera.msm8937.so',
+        'vendor/lib/hw/camera.msm8953.so',
+    ): blob_fixup()
         .sig_replace('4F F4 80 71 00 22 A0 60', '4F F4 40 71 00 22 A0 60')
         # registerBuffer() reads private_handle_t::size from its old offset, 0x34
         .sig_replace('49 6B CB F8 14 10', '89 6C CB F8 14 10'),

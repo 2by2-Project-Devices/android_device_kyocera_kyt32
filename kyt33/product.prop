@@ -1,0 +1,6 @@
+# Display
+ro.sf.lcd_density=240
+
+# The tablet is held in landscape: let the lock screen rotate with the
+# rest of the UI instead of only after unlocking.
+lockscreen.rot_override=true

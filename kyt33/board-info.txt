@@ -1,0 +1,1 @@
+require board=KYT33|kyt33|MSM8953

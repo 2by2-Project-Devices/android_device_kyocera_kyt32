@@ -1,0 +1,18 @@
+# KYOCERA KYT33 device specific init
+
+on fs
+    # sensors.qcom resolves its registry directory with realpath() and
+    # only accepts /persist/sensors, so /persist cannot be a symlink.
+    mount none /mnt/vendor/persist /persist bind
+
+# Sensors (Qualcomm SSC). init.qcom.sensors.sh starts "sensors" by that name.
+service sensors /vendor/bin/sensors.qcom
+    class core
+    user root
+    group root
+    disabled
+
+service vendor.sensor-sh /vendor/bin/init.qcom.sensors.sh
+    class core
+    user root
+    oneshot

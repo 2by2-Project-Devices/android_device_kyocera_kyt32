@@ -5,9 +5,13 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_kyt32.mk
+    $(LOCAL_DIR)/lineage_kyt32.mk \
+    $(LOCAL_DIR)/lineage_kyt33.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_kyt32-user \
     lineage_kyt32-userdebug \
-    lineage_kyt32-eng
+    lineage_kyt32-eng \
+    lineage_kyt33-user \
+    lineage_kyt33-userdebug \
+    lineage_kyt33-eng
