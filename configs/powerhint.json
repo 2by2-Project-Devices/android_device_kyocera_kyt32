@@ -157,7 +157,7 @@
       "PowerHint": "INTERACTION",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "2"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
