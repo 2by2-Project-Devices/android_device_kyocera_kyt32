@@ -156,6 +156,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libfastcvopt.so': blob_fixup()
         .patchelf_version('0_9')
         .add_needed('libexidx_shim.so'),
+    # Without block encryption, checkEncryptionCompleted() never returns true
+    'vendor/lib/libmmcamera_interface.so': blob_fixup()
+        .sig_replace('40 B1 00 24 30 68', '40 B1 01 24 30 68'),
     (
         'vendor/lib/libpredtm.so',
         'vendor/lib64/libpredtm.so',
