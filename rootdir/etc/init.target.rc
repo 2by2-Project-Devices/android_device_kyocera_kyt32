@@ -51,6 +51,12 @@ on fs
     mkdir /mnt/vendor/persist/drm 0700 system system
     mkdir /mnt/vendor/persist/display 0770 system graphics
 
+on post-fs
+    # Keymaster needs the listeners of qseecomd. It starts on late-fs, and
+    # vold uses it on post-fs-data to create the keys of /data.
+    start vendor.qseecomd
+    wait_for_prop sys.listeners.registered true
+
 on late-fs
     # Start services for bootanim
     start servicemanager
